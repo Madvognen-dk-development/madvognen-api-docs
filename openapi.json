@@ -61,7 +61,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             },
             "post": {
                 "operationId": "dependents.store",
@@ -166,7 +172,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             }
         },
         "/dependents/{dependent}": {
@@ -290,7 +302,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             },
             "delete": {
                 "operationId": "dependents.destroy",
@@ -340,7 +358,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             }
         },
         "/checkout": {
@@ -750,7 +774,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             }
         },
         "/payments/orders/{order}/pay": {
@@ -959,7 +989,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             }
         },
         "/payments/topups/session": {
@@ -1140,7 +1176,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             }
         },
         "/payments/{payment}/confirmation": {
@@ -1222,7 +1264,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             }
         },
         "/payments/{payment}/status": {
@@ -1426,7 +1474,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             }
         },
         "/wallet/quick-topup": {
@@ -1490,7 +1544,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             }
         },
         "/orders/{order}/pay-direct": {
@@ -1545,7 +1605,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             }
         },
         "/draft-orders": {
@@ -1573,7 +1639,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             }
         },
         "/dependents/{dependent}/available-dates": {
@@ -1692,7 +1764,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             }
         },
         "/orders": {
@@ -1878,7 +1956,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             }
         },
         "/orders/{order}": {
@@ -1934,7 +2018,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             }
         },
         "/dependents/{dependent}/drafts": {
@@ -1995,7 +2085,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             }
         },
         "/dependents/{dependent}/draft-order/{dailyMenu}": {
@@ -2061,7 +2157,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             },
             "put": {
                 "operationId": "draftOrder.upsert",
@@ -2120,7 +2222,13 @@
                     "403": {
                         "$ref": "#/components/responses/AuthorizationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             },
             "delete": {
                 "operationId": "draftOrder.destroy",
@@ -2158,7 +2266,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             }
         },
         "/dependents/{dependent}/draft-order/{dailyMenu}/submit": {
@@ -2262,7 +2376,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             }
         },
         "/orders/{order}/cancel": {
@@ -2386,7 +2506,13 @@
                     "401": {
                         "$ref": "#/components/responses/AuthenticationException"
                     }
-                }
+                },
+                "security": [
+                    {
+                        "session": []
+                    }
+                ],
+                "x-auth": "Session: customer (food hosts and admins too)"
             }
         },
         "/institutions": {
@@ -2435,7 +2561,9 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                }
+                },
+                "security": [],
+                "x-auth": "None"
             }
         },
         "/institutions/{institution}/available-dates": {
@@ -2505,7 +2633,9 @@
                     "404": {
                         "$ref": "#/components/responses/ModelNotFoundException"
                     }
-                }
+                },
+                "security": [],
+                "x-auth": "None"
             }
         },
         "/daily-menus/{dailyMenu}": {
@@ -2549,7 +2679,9 @@
                     "404": {
                         "$ref": "#/components/responses/ModelNotFoundException"
                     }
-                }
+                },
+                "security": [],
+                "x-auth": "None"
             }
         },
         "/content/find": {
@@ -2604,7 +2736,9 @@
                             }
                         }
                     }
-                }
+                },
+                "security": [],
+                "x-auth": "None"
             }
         },
         "/content/batch": {
@@ -2635,7 +2769,9 @@
                         }
                     },
                     "204": []
-                }
+                },
+                "security": [],
+                "x-auth": "None"
             }
         },
         "/notification-bubbles": {
@@ -2665,7 +2801,9 @@
                             }
                         }
                     }
-                }
+                },
+                "security": [],
+                "x-auth": "None"
             }
         },
         "/site-status": {
@@ -2806,7 +2944,9 @@
                             }
                         }
                     }
-                }
+                },
+                "security": [],
+                "x-auth": "None"
             }
         },
         "/auth/login": {
@@ -2900,7 +3040,9 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                }
+                },
+                "security": [],
+                "x-auth": "None"
             }
         },
         "/auth/forgot-pin": {
@@ -2967,7 +3109,9 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                }
+                },
+                "security": [],
+                "x-auth": "None"
             }
         },
         "/auth/reset-pin": {
@@ -3041,7 +3185,9 @@
                             }
                         }
                     }
-                }
+                },
+                "security": [],
+                "x-auth": "None"
             }
         },
         "/user/register": {
@@ -3074,14 +3220,7 @@
                                         "type": "string"
                                     },
                                     "accepts_terms": {
-                                        "enum": [
-                                            "yes",
-                                            "on",
-                                            "1",
-                                            1,
-                                            "true",
-                                            true
-                                        ]
+                                        "type": "boolean"
                                     },
                                     "accepts_newsletter": {
                                         "type": "boolean"
@@ -3091,7 +3230,8 @@
                                     "full_name",
                                     "email",
                                     "phone_number",
-                                    "pinkode"
+                                    "pinkode",
+                                    "accepts_terms"
                                 ]
                             }
                         }
@@ -3158,7 +3298,9 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                }
+                },
+                "security": [],
+                "x-auth": "None"
             }
         },
         "/signup/school": {
@@ -3250,7 +3392,9 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                }
+                },
+                "security": [],
+                "x-auth": "None"
             }
         },
         "/signup/delivery": {
@@ -3350,7 +3494,9 @@
                     "422": {
                         "$ref": "#/components/responses/ValidationException"
                     }
-                }
+                },
+                "security": [],
+                "x-auth": "None"
             }
         }
     },
@@ -4132,6 +4278,14 @@
                     "impersonator_name"
                 ],
                 "title": "UserResource"
+            }
+        },
+        "securitySchemes": {
+            "session": {
+                "type": "apiKey",
+                "description": "The madvognen.dk session cookie, set by POST /api/auth/login. Writes also need the CSRF token (X-CSRF-TOKEN or X-XSRF-TOKEN).",
+                "in": "cookie",
+                "name": "madvognen_session"
             }
         }
     }

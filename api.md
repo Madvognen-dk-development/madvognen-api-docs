@@ -13,6 +13,8 @@
 
 Request a PIN reset email. Always returns 200 to prevent user enumeration
 
+**Auth:** None
+
 **Body** (`application/json`)
 
 | Field | Type | Required | Description |
@@ -29,6 +31,8 @@ Starts a session (cookie) for the first **active** user with this phone whose PI
 phones are not unique. During maintenance, customer logins are refused with 403
 `maintenance`. Rate-limited (429).
 
+**Auth:** None
+
 **Body** (`application/json`)
 
 | Field | Type | Required | Description |
@@ -42,6 +46,8 @@ phones are not unique. During maintenance, customer logins are refused with 403
 
 Validate a reset token and set a new PIN
 
+**Auth:** None
+
 **Body** (`application/json`)
 
 | Field | Type | Required | Description |
@@ -54,11 +60,13 @@ Validate a reset token and set a new PIN
 
 ### `GET /api/content/batch`
 
+**Auth:** None
 
 **Responses:** `200` object {data} · `204`
 
 ### `GET /api/content/find`
 
+**Auth:** None
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
@@ -68,6 +76,7 @@ Validate a reset token and set a new PIN
 
 ### `GET /api/daily-menus/{dailyMenu}`
 
+**Auth:** None
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
@@ -77,6 +86,7 @@ Validate a reset token and set a new PIN
 
 ### `GET /api/institutions`
 
+**Auth:** None
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
@@ -86,6 +96,7 @@ Validate a reset token and set a new PIN
 
 ### `GET /api/institutions/{institution}/available-dates`
 
+**Auth:** None
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
@@ -95,11 +106,13 @@ Validate a reset token and set a new PIN
 
 ### `GET /api/notification-bubbles`
 
+**Auth:** None
 
 **Responses:** `200` object {data}
 
 ### `POST /api/signup/delivery`
 
+**Auth:** None
 
 **Body** (`application/json`)
 
@@ -117,6 +130,7 @@ Validate a reset token and set a new PIN
 
 ### `POST /api/signup/school`
 
+**Auth:** None
 
 **Body** (`application/json`)
 
@@ -133,11 +147,13 @@ Validate a reset token and set a new PIN
 
 ### `GET /api/site-status`
 
+**Auth:** None
 
 **Responses:** `200` object {maintenance, banner, announcement, contact_email, contact_phone, contact_hours, business}
 
 ### `POST /api/user/register`
 
+**Auth:** None
 
 **Body** (`application/json`)
 
@@ -147,7 +163,7 @@ Validate a reset token and set a new PIN
 | `email` | string (email) | yes |  |
 | `phone_number` | string | yes |  |
 | `pinkode` | string | yes |  |
-| `accepts_terms` | `"yes"` \| `"on"` \| `"1"` \| `1` \| `"true"` \| `true` | no |  |
+| `accepts_terms` | boolean | yes |  |
 | `accepts_newsletter` | boolean | no |  |
 
 **Responses:** `201` object {data} or object {data, logged_in, maintenance} · `429` object {message} · `422`
@@ -167,10 +183,13 @@ becomes `processing`. All or nothing: on any error nothing is charged. Stale dra
 `empty_order` (422), `nothing_to_checkout`, `no_dependents` (400), `no_wallet` (409).
 503 `feature_disabled` while payments are switched off.
 
+**Auth:** Session: customer (food hosts and admins too)
+
 **Responses:** `409` object {error, reason} · `400` object {error, reason} or object {error, reason} · `422` object {error, reason, order_id} or object {error, reason, order_id} or object {error, reason, order_id} or object {error, reason, order_id} or object {error, reason, order_id} or object {error, reason, order_id, daily_product_id, available} · `402` object {error, reason, required, balance} · `500` object {error, reason} or object {error, reason, message, correlation_id} · `200` object {success, balance, order_ids} · `503` object {error} · `401`
 
 ### `GET /api/dependents`
 
+**Auth:** Session: customer (food hosts and admins too)
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
@@ -180,6 +199,7 @@ becomes `processing`. All or nothing: on any error nothing is charged. Stale dra
 
 ### `POST /api/dependents`
 
+**Auth:** Session: customer (food hosts and admins too)
 
 **Body** (`application/json`)
 
@@ -203,6 +223,8 @@ Delete a recipient
 204 when removed. 409 while the recipient still has upcoming orders (status `new`,
 `processing` or `in_transit` for today or later): cancel those first.
 
+**Auth:** Session: customer (food hosts and admins too)
+
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `dependent` | path | string | yes |  |
@@ -211,6 +233,7 @@ Delete a recipient
 
 ### `PUT /api/dependents/{dependent}`
 
+**Auth:** Session: customer (food hosts and admins too)
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
@@ -243,6 +266,8 @@ Replaces the public GET /api/institutions/{id}/available-dates call on the
 customer ordering flow. The institution is resolved server-side so the
 client never needs to know or pass the institution_id.
 
+**Auth:** Session: customer (food hosts and admins too)
+
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `dependent` | path | string (uuid) | yes |  |
@@ -251,6 +276,7 @@ client never needs to know or pass the institution_id.
 
 ### `DELETE /api/dependents/{dependent}/draft-order/{dailyMenu}`
 
+**Auth:** Session: customer (food hosts and admins too)
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
@@ -261,6 +287,7 @@ client never needs to know or pass the institution_id.
 
 ### `GET /api/dependents/{dependent}/draft-order/{dailyMenu}`
 
+**Auth:** Session: customer (food hosts and admins too)
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
@@ -271,6 +298,7 @@ client never needs to know or pass the institution_id.
 
 ### `PUT /api/dependents/{dependent}/draft-order/{dailyMenu}`
 
+**Auth:** Session: customer (food hosts and admins too)
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
@@ -281,6 +309,7 @@ client never needs to know or pass the institution_id.
 
 ### `POST /api/dependents/{dependent}/draft-order/{dailyMenu}/submit`
 
+**Auth:** Session: customer (food hosts and admins too)
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
@@ -291,6 +320,7 @@ client never needs to know or pass the institution_id.
 
 ### `GET /api/dependents/{dependent}/drafts`
 
+**Auth:** Session: customer (food hosts and admins too)
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
@@ -300,11 +330,13 @@ client never needs to know or pass the institution_id.
 
 ### `DELETE /api/draft-orders`
 
+**Auth:** Session: customer (food hosts and admins too)
 
 **Responses:** `200` object {deleted} · `401`
 
 ### `GET /api/orders`
 
+**Auth:** Session: customer (food hosts and admins too)
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
@@ -315,6 +347,7 @@ client never needs to know or pass the institution_id.
 
 ### `GET /api/orders/{order}`
 
+**Auth:** Session: customer (food hosts and admins too)
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
@@ -324,6 +357,7 @@ client never needs to know or pass the institution_id.
 
 ### `POST /api/orders/{order}/cancel`
 
+**Auth:** Session: customer (food hosts and admins too)
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
@@ -339,6 +373,8 @@ If the wallet doesn't cover the order, the saved card is charged for the differe
 first; then the order is paid from the wallet. No payment page. If the wallet already
 covers it, the card isn't charged.
 
+**Auth:** Session: customer (food hosts and admins too)
+
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `order` | path | string (uuid) | yes |  |
@@ -347,6 +383,7 @@ covers it, the card isn't charged.
 
 ### `POST /api/payments/orders/{order}/pay`
 
+**Auth:** Session: customer (food hosts and admins too)
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
@@ -356,6 +393,7 @@ covers it, the card isn't charged.
 
 ### `POST /api/payments/topups/session`
 
+**Auth:** Session: customer (food hosts and admins too)
 
 **Body** (`application/json`)
 
@@ -368,6 +406,7 @@ covers it, the card isn't charged.
 
 ### `GET /api/payments/{payment}/confirmation`
 
+**Auth:** Session: customer (food hosts and admins too)
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
@@ -377,6 +416,7 @@ covers it, the card isn't charged.
 
 ### `GET /api/payments/{payment}/status`
 
+**Auth:** Session: customer (food hosts and admins too)
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
@@ -390,6 +430,8 @@ Top up the wallet with the saved card
 
 Charges the card saved at an earlier top-up for `amount` (DKK) and credits the wallet
 at once, without a payment page.
+
+**Auth:** Session: customer (food hosts and admins too)
 
 **Body** (`application/json`)
 
