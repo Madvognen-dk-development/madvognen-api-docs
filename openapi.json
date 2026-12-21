@@ -1,7 +1,7 @@
 {
     "openapi": "3.1.2",
     "info": {
-        "title": "Madvognen_dk",
+        "title": "Madvognen",
         "version": "1",
         "description": "The JSON API behind madvognen.dk. Session auth (cookie + CSRF), grouped by who may call each endpoint."
     },
