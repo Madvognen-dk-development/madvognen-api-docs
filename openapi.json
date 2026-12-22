@@ -49,10 +49,52 @@
                                                     }
                                                 ]
                                             }
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "needs_new_institution": {
+                                                    "type": "array",
+                                                    "items": {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "first_name": {
+                                                                "type": "string"
+                                                            },
+                                                            "class_name": {
+                                                                "type": [
+                                                                    "string",
+                                                                    "null"
+                                                                ]
+                                                            },
+                                                            "institution_id": {
+                                                                "type": "string"
+                                                            },
+                                                            "institution_name": {
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "first_name",
+                                                            "class_name",
+                                                            "institution_id",
+                                                            "institution_name"
+                                                        ]
+                                                    }
+                                                }
+                                            },
+                                            "required": [
+                                                "needs_new_institution"
+                                            ]
                                         }
                                     },
                                     "required": [
-                                        "data"
+                                        "data",
+                                        "meta"
                                     ]
                                 }
                             }
@@ -3755,6 +3797,9 @@
                     "has_active_orders": {
                         "type": "boolean"
                     },
+                    "active_orders_count": {
+                        "type": "integer"
+                    },
                     "recipient_name": {
                         "type": [
                             "string",
@@ -3824,6 +3869,7 @@
                     "institution_confirmed_at",
                     "is_active",
                     "has_active_orders",
+                    "active_orders_count",
                     "recipient_name",
                     "delivery_street",
                     "delivery_house_number",

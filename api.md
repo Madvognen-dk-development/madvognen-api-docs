@@ -195,7 +195,7 @@ becomes `processing`. All or nothing: on any error nothing is charged. Stale dra
 |---|---|---|---|---|
 | `kitchen_id` | query | string | no |  |
 
-**Responses:** `200` object {data} · `401`
+**Responses:** `200` object {data, meta} · `401`
 
 ### `POST /api/dependents`
 
